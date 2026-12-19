@@ -30,3 +30,20 @@ export function wordStats(text) {
   const words = text.trim() ? text.trim().split(/\s+/).length : 0;
   return { words, characters: text.length };
 }
+
+export function truncate(text, maxLength = 80, suffix = '...') {
+  if (typeof text !== 'string' || text.length <= maxLength) return text ?? '';
+  if (maxLength <= suffix.length) return suffix.slice(0, maxLength);
+  return text.slice(0, maxLength - suffix.length) + suffix;
+}
+
+export function capitalize(text) {
+  if (typeof text !== 'string' || text.length === 0) return '';
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
+export function readingTimeMinutes(text, wordsPerMinute = 200) {
+  if (wordsPerMinute <= 0) return 0;
+  const { words } = wordStats(text);
+  return words === 0 ? 0 : Math.ceil(words / wordsPerMinute);
+}
